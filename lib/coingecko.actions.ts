@@ -33,11 +33,11 @@ export async function fetcher<T>(
   });
 
   if (!response.ok) {
-    const errorBody: CoinGeckoErrorBody = await response
+    const errorBody: CoinGeckoErrorBody | null = await response
       .json()
       .catch(() => null);
     throw new Error(
-      `CoinGecko request failed: ${response.status}: ${errorBody.error || response.statusText}`
+      `CoinGecko request failed: ${response.status}: ${errorBody?.error ?? response.statusText}`
     );
   }
 
