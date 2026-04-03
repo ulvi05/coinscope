@@ -4,6 +4,13 @@ import * as React from "react";
 
 import { cn } from "@/lib/utils";
 
+/**
+ * Renders a responsive table wrapped in a horizontally scrollable container.
+ *
+ * Combines default Tailwind classes with an optional `className` and forwards remaining props to the underlying `<table>`.
+ *
+ * @returns A JSX element containing a `<table>` with merged classes inside a scrollable container.
+ */
 function Table({ className, ...props }: React.ComponentProps<"table">) {
   return (
     <div
@@ -19,6 +26,13 @@ function Table({ className, ...props }: React.ComponentProps<"table">) {
   );
 }
 
+/**
+ * Renders a table header element with default row bottom border styling.
+ *
+ * @param className - Optional additional CSS class names merged with the default header classes.
+ * @param props - Additional native `thead` props forwarded to the element.
+ * @returns The rendered `<thead>` element with default header row styling and any provided props.
+ */
 function TableHeader({ className, ...props }: React.ComponentProps<"thead">) {
   return (
     <thead
@@ -29,6 +43,13 @@ function TableHeader({ className, ...props }: React.ComponentProps<"thead">) {
   );
 }
 
+/**
+ * Renders a <tbody> element with default row styling and optional additional classes.
+ *
+ * @param className - Additional CSS class names to merge with the component's default classes
+ * @param props - Remaining props are forwarded to the underlying `<tbody>` element
+ * @returns The rendered `<tbody>` JSX element
+ */
 function TableBody({ className, ...props }: React.ComponentProps<"tbody">) {
   return (
     <tbody
@@ -39,6 +60,13 @@ function TableBody({ className, ...props }: React.ComponentProps<"tbody">) {
   );
 }
 
+/**
+ * Renders a styled `<tfoot>` element used as the table footer.
+ *
+ * @param className - Additional CSS class names merged with the component's default styling
+ * @param props - Additional props forwarded to the underlying `<tfoot>` element
+ * @returns The rendered `<tfoot>` element
+ */
 function TableFooter({ className, ...props }: React.ComponentProps<"tfoot">) {
   return (
     <tfoot
@@ -52,6 +80,11 @@ function TableFooter({ className, ...props }: React.ComponentProps<"tfoot">) {
   );
 }
 
+/**
+ * Renders a table row (<tr>) element with default row styling and any provided props and classes merged.
+ *
+ * @returns A `<tr>` element with the component's default classes, `data-slot="table-row"`, and any forwarded props applied.
+ */
 function TableRow({ className, ...props }: React.ComponentProps<"tr">) {
   return (
     <tr
@@ -65,6 +98,11 @@ function TableRow({ className, ...props }: React.ComponentProps<"tr">) {
   );
 }
 
+/**
+ * Renders a styled table header cell (`<th>`) with default Tailwind classes and an optional `className`.
+ *
+ * @returns The rendered `<th>` element with the default and provided classes applied and all other props forwarded.
+ */
 function TableHead({ className, ...props }: React.ComponentProps<"th">) {
   return (
     <th
@@ -78,6 +116,12 @@ function TableHead({ className, ...props }: React.ComponentProps<"th">) {
   );
 }
 
+/**
+ * Render a table cell element with base styling and optional additional classes.
+ *
+ * @param className - Additional CSS class names to merge with the component's default classes
+ * @returns A `<td>` element with default Tailwind classes merged with `className` and all other props forwarded
+ */
 function TableCell({ className, ...props }: React.ComponentProps<"td">) {
   return (
     <td
@@ -91,6 +135,11 @@ function TableCell({ className, ...props }: React.ComponentProps<"td">) {
   );
 }
 
+/**
+ * Renders a table caption with default top margin and muted text styling while merging any provided `className`.
+ *
+ * @returns The rendered `<caption>` element.
+ */
 function TableCaption({
   className,
   ...props

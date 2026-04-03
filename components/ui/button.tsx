@@ -42,6 +42,14 @@ const buttonVariants = cva(
   }
 );
 
+/**
+ * Render a ButtonPrimitive with styling determined by variant and size.
+ *
+ * @param className - Additional class names to merge with the variant/size classes
+ * @param variant - Visual style of the button; one of `default`, `outline`, `secondary`, `ghost`, `destructive`, `link`. Defaults to `default`.
+ * @param size - Size preset for the button; one of `default`, `xs`, `sm`, `lg`, `icon`, `icon-xs`, `icon-sm`, `icon-lg`. Defaults to `default`.
+ * @returns The underlying `ButtonPrimitive` element with computed classes and forwarded props
+ */
 function Button({
   className,
   variant = "default",
