@@ -1,6 +1,6 @@
 import Converter from "@/components/Converter";
 import LiveDataWrapper from "@/components/LiveDataWrapper";
-import { fetcher, getPools } from "@/lib/coingecko.actions";
+import { fetcher } from "@/lib/coingecko.actions";
 import { formatCurrency } from "@/lib/utils";
 import { ArrowUpRight } from "lucide-react";
 import Link from "next/link";
@@ -8,24 +8,31 @@ import Link from "next/link";
 const CoinDetails = async ({ params }: NextPageProps) => {
   const { id } = await params;
 
-  const [coinData, coinOHLCData] = await Promise.all([
-    fetcher<CoinDetailsData>(`/coins/${id}`, {
-      dex_pair_format: "contract_address",
-    }),
-    fetcher<OHLCData[]>(`/coins/${id}/ohlc`, {
-      vs_currency: "usd",
-      days: 1,
-      precision: "full",
-    }),
-  ]);
+  let coinData: CoinDetailsData;
+  let coinOHLCData: OHLCData[];
 
-  const platfrom = coinData.asset_platform_id
-    ? coinData.detail_platforms?.[coinData.asset_platform_id]
-    : null;
-  const network = platfrom?.geckoterminal_url.split("/")[3] || null;
-  const contractAddress = platfrom?.contract_address || null;
+  try {
+    [coinData, coinOHLCData] = await Promise.all([
+      fetcher<CoinDetailsData>(`/coins/${id}`, {
+        dex_pair_format: "contract_address",
+      }),
+      fetcher<OHLCData[]>(`/coins/${id}/ohlc`, {
+        vs_currency: "usd",
+        days: 1,
+        precision: "full",
+      }),
+    ]);
+  } catch (error: unknown) {
+    const status =
+      typeof error === "object" && error !== null && "status" in error
+        ? String(error.status)
+        : "unknown";
+    const message = error instanceof Error ? error.message : String(error);
 
-  const pool = await getPools(id, network, contractAddress);
+    throw new Error(
+      `Failed to load coin data for id "${id}". status=${status}. message=${message}`
+    );
+  }
 
   const coinDetails = [
     {
@@ -34,7 +41,8 @@ const CoinDetails = async ({ params }: NextPageProps) => {
     },
     {
       label: "Market Cap Rank",
-      value: `#${coinData.market_cap_rank}`,
+      value:
+        coinData.market_cap_rank != null ? `#${coinData.market_cap_rank}` : "—",
     },
     {
       label: "Total Volume",
@@ -65,7 +73,6 @@ const CoinDetails = async ({ params }: NextPageProps) => {
       <section className="primary">
         <LiveDataWrapper
           coinId={id}
-          poolId={pool.id}
           coin={coinData}
           coinOHLCData={coinOHLCData}
         >
