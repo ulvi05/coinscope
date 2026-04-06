@@ -107,8 +107,6 @@ const CoinDetails = async ({ params }: NextPageProps) => {
             ))}
           </ul>
         </div>
-
-        <p>Top Gainers and Losers</p>
       </section>
     </main>
   );
