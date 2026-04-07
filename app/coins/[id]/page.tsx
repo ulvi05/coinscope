@@ -4,6 +4,7 @@ import { fetcher } from "@/lib/coingecko.actions";
 import { formatCurrency } from "@/lib/utils";
 import { ArrowUpRight } from "lucide-react";
 import Link from "next/link";
+import { notFound } from "next/navigation";
 
 const CoinDetails = async ({ params }: NextPageProps) => {
   const { id } = await params;
@@ -23,11 +24,16 @@ const CoinDetails = async ({ params }: NextPageProps) => {
       }),
     ]);
   } catch (error: unknown) {
+    const message = error instanceof Error ? error.message : String(error);
+
+    if (message.includes("CoinGecko request failed: 404")) {
+      notFound();
+    }
+
     const status =
       typeof error === "object" && error !== null && "status" in error
         ? String(error.status)
         : "unknown";
-    const message = error instanceof Error ? error.message : String(error);
 
     throw new Error(
       `Failed to load coin data for id "${id}". status=${status}. message=${message}`

@@ -926,7 +926,6 @@
   }
 }
 
-/* Custom Scrollbar Styles */
 .custom-scrollbar::-webkit-scrollbar {
   width: 7px;
   height: 7px;
@@ -945,7 +944,6 @@
   background: #171a34;
 }
 
-/* Table Custom Scrollbar */
 .custom-scrollbar [data-slot="table-container"] {
   overflow-y: auto;
 }
@@ -966,4 +964,124 @@
 
 .custom-scrollbar [data-slot="table-container"]::-webkit-scrollbar-thumb:hover {
   background: #171a34;
+}
+
+.glitch-404 {
+  font-size: clamp(3rem, 14vw, 6.5rem);
+  line-height: 1;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  color: #a3aed0;
+  text-shadow:
+    0 0 24px rgba(118, 218, 68, 0.18),
+    -2px 0 rgba(255, 104, 95, 0.35),
+    2px 0 rgba(118, 218, 68, 0.3);
+  animation:
+    float404 3.6s ease-in-out infinite,
+    glitch404 2.8s steps(2, end) infinite;
+}
+
+.particle {
+  position: absolute;
+  width: 6px;
+  height: 6px;
+  border-radius: 9999px;
+  background: rgba(163, 174, 208, 0.45);
+  box-shadow: 0 0 12px rgba(118, 218, 68, 0.24);
+  animation: drift 11s ease-in-out infinite;
+}
+
+.robot {
+  transform-origin: center;
+  transition: transform 240ms ease;
+}
+
+.robot-wrap:hover .robot,
+.robot-wrap:focus-within .robot {
+  transform: rotate(-4deg) translateY(-2px);
+  animation: robotShake 700ms ease-in-out;
+}
+
+.antenna-dot {
+  animation: blink 1.4s ease-in-out infinite;
+}
+
+@keyframes float404 {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-8px);
+  }
+}
+
+@keyframes glitch404 {
+  0%,
+  100% {
+    clip-path: inset(0 0 0 0);
+  }
+  20% {
+    clip-path: inset(6% 0 18% 0);
+  }
+  40% {
+    clip-path: inset(35% 0 8% 0);
+  }
+  60% {
+    clip-path: inset(12% 0 32% 0);
+  }
+  80% {
+    clip-path: inset(2% 0 48% 0);
+  }
+}
+
+@keyframes drift {
+  0%,
+  100% {
+    transform: translateY(0) scale(1);
+    opacity: 0.35;
+  }
+  50% {
+    transform: translateY(-18px) scale(1.2);
+    opacity: 0.7;
+  }
+}
+
+@keyframes robotShake {
+  0%,
+  100% {
+    transform: rotate(-4deg) translateY(-2px);
+  }
+  25% {
+    transform: rotate(-1deg) translateY(-1px);
+  }
+  50% {
+    transform: rotate(-6deg) translateY(-2px);
+  }
+  75% {
+    transform: rotate(-2deg) translateY(-1px);
+  }
+}
+
+@keyframes blink {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.35;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .glitch-404,
+  .particle,
+  .robot,
+  .robot-wrap:hover .robot,
+  .robot-wrap:focus-within .robot,
+  .antenna-dot {
+    animation: none !important;
+    transition: none !important;
+    transform: none !important;
+  }
 }
