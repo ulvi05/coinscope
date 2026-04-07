@@ -4,8 +4,13 @@ import { cn } from "@/lib/utils";
 import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import { SearchModal } from "./SearchModal";
 
-const Header = () => {
+const Header = ({
+  initialTrendingCoins,
+}: {
+  initialTrendingCoins: TrendingCoin[];
+}) => {
   const pathname = usePathname();
 
   return (
@@ -33,7 +38,10 @@ const Header = () => {
             Home
           </Link>
 
-          <p>search modal</p>
+          <SearchModal
+            key="search-modal"
+            initialTrendingCoins={initialTrendingCoins}
+          />
           <Link
             href="/coins"
             className={cn("nav-link", { "is-active": pathname === "/coins" })}

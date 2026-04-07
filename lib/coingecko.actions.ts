@@ -43,3 +43,26 @@ export async function fetcher<T>(
 
   return (await response.json()) as T;
 }
+
+export async function searchCoins(query: string): Promise<SearchCoin[]> {
+  if (!query) return [];
+
+  const data = await fetcher<{ coins: SearchCoin[] }>("search", { query });
+  return data.coins;
+}
+
+export async function getTrendingCoins(): Promise<TrendingCoin[]> {
+  const data = await fetcher<{ coins: TrendingCoin[] }>("search/trending");
+  return data.coins;
+}
+
+export async function getCoinMarkets(ids: string[]): Promise<MarketCoin[]> {
+  if (!ids.length) return [];
+
+  return fetcher<MarketCoin[]>("coins/markets", {
+    vs_currency: "usd",
+    ids: ids.join(","),
+    per_page: ids.length,
+    sparkline: false,
+  });
+}
