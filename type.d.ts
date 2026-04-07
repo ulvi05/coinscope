@@ -316,3 +316,12 @@ interface PoolData {
   name: string;
   network: string;
 }
+
+interface MarketCoin {
+  id: string;
+  symbol: string;
+  name: string;
+  image: string;
+  price_change_percentage_24h: number;
+  current_price: number;
+}
