@@ -1,6 +1,6 @@
 # CoinScope - Next.js Cryptocurrency Tracker
 
-[![Live Demo](https://img.shields.io/badge/live-demo-000000?logo=vercel&logoColor=white)](https://coinscope.vercel.app)
+[![Live Demo](https://img.shields.io/badge/live-demo-000000?logo=vercel&logoColor=white)](https://coinscope.ulvii.dev)
 [![License](https://img.shields.io/badge/license-MIT-blue.svg)](#license)
 [![Next.js](https://img.shields.io/badge/Next.js-16.2.1-000000?logo=nextdotjs)](https://nextjs.org/)
 [![TypeScript](https://img.shields.io/badge/TypeScript-5.x-3178C6?logo=typescript&logoColor=white)](https://www.typescriptlang.org/)
